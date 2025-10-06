@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>シンプル家計簿</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1>シンプル家計簿</h1>
+  </header>
+
+  <main class="container">
+    <section class="controls" aria-labelledby="filter-title">
+      <h2 id="filter-title" class="visually-hidden">フィルター</h2>
+      <div class="control-row">
+        <label for="month">月を選択:</label>
+        <input type="month" id="month" name="month">
+      </div>
+    </section>
+
+    <section class="entry-form" aria-labelledby="form-title">
+      <h2 id="form-title">収支の追加</h2>
+      <form id="add-form" autocomplete="on">
+        <div class="form-grid">
+          <label>
+            日付
+            <input type="date" id="date" name="date" required>
+          </label>
+
+          <label>
+            種別
+            <select id="type" name="type" required>
+              <option value="expense">支出</option>
+              <option value="income">収入</option>
+            </select>
+          </label>
+
+          <label>
+            金額 (¥)
+            <input type="number" id="amount" name="amount" inputmode="decimal" step="0.01" min="0" required>
+          </label>
+
+          <label>
+            カテゴリ
+            <input type="text" id="category" name="category" placeholder="食費, 交通, 給料 など" required>
+          </label>
+
+          <label class="span-2">
+            メモ
+            <input type="text" id="memo" name="memo" placeholder="任意">
+          </label>
+
+          <div class="actions span-2">
+            <button type="submit" class="btn primary">追加</button>
+            <button type="reset" class="btn">クリア</button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <section class="summary" aria-labelledby="summary-title">
+      <h2 id="summary-title">今月のサマリー</h2>
+      <div class="summary-cards">
+        <div class="card">
+          <div class="label">収入</div>
+          <div class="value" id="total-income">¥0</div>
+        </div>
+        <div class="card">
+          <div class="label">支出</div>
+          <div class="value" id="total-expense">¥0</div>
+        </div>
+        <div class="card">
+          <div class="label">差引</div>
+          <div class="value" id="balance">¥0</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="entries" aria-labelledby="list-title">
+      <h2 id="list-title">明細</h2>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>日付</th>
+              <th>カテゴリ</th>
+              <th>メモ</th>
+              <th>種別</th>
+              <th class="num">金額</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="entries-body">
+            <!-- rows injected by JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+  <noscript>JavaScript を有効にしてください。</noscript>
+</body>
+</html>
+
+
